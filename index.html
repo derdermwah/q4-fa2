@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Appointment Booking Form</h2>
+    <form onsubmit="printSummary(); return false;">
+        <label for="fullName" >Full Name:</label><br>
+        <input type="text" id="fullName" name="fullName" placeholder="Xander Miguel Magayo" required><br><br>
+
+        <label for="idNumber">ID Number:</label><br>
+        <input type="text" id="idNumber" name="idNumber" placeholder="N/A for regular" required><br><br>
+
+        <label for="service">Service:</label><br>
+        <select id="service" name="service" required>
+            <option value="dental">Dental Check-up (₱850)</option>
+            <option value="eye">Eye Check-up (₱900)</option>
+            <option value="physExam">Physical Exam (₱800)</option>
+        </select><br><br>
+        
+        <label for="sessions">Sessions (Max of 3):</label>
+        <input type="number" id="sessions" name="sessions" min="1" max="3"><br><br>
+
+        <label for="customerType">Customer Type:</label>
+        <select id="customerType" name="customerType">
+            <option value="regular">Regular</option>
+            <option value="discount">PWD</option>
+            <option value="discount">Senior</option>
+        </select><br><br>
+
+        <input type="submit" value="Book Appointment">
+    </form>
+
+    <h3>APPOINTMENT SUMMARY</h3><br>
+    <p id="apptSumm"></p>
+
+    <script>
+        function printSummary() {
+            let name = document.getElementById("fullName").value;
+            let idNum = document.getElementById("idNumber").value;
+            let service = document.getElementById("service").value;
+            let sessions = document.getElementById("sessions").value;
+            let customerType = document.getElementById("customerType").value;
+            let subtotal = calculateSubtotal(service, sessions);
+            let discount = calculateDiscount(subtotal, customerType);
+
+            switch (service) {
+                case "dental":
+                    service = "Dental Check-up";
+                    break;
+                case "eye":
+                    service = "Eye Check-up";
+                    break;
+                case "physExam":
+                    service = "Physical Exam";
+                    break;
+            }
+
+            document.getElementById("apptSumm").innerHTML =
+            "Name: " + name + "<br>" +
+            "ID Number: " + idNum + "<br>" +
+            "Order: " + service + "<br>" +
+            "Quantity: " + sessions + "<br>" +
+            "Subtotal: ₱" + subtotal + "<br>" +
+            "Discount: ₱" + discount + "<br>" +
+            "Total: ₱" + (subtotal - discount) + "<br>";
+            return false;
+        }
+
+
+        function calculateSubtotal(service, sessions) {
+            let price;
+            switch (service) {
+                case "dental":
+                    price = 850;
+                    break;
+                case "eye":
+                    price = 900;
+                    break;
+                case "physExam":
+                    price = 800;
+                    break;
+                default:
+                    price = null;
+            }
+            if (price == null) {
+                return "Service not found";
+            } else {
+                return price * sessions;
+            }
+        }
+
+        function calculateDiscount(total, customerType) {
+            let discount;
+            switch (customerType) {
+                case "regular":
+                    discount = 0;
+                    break;
+                case "discount":
+                    discount = total * 0.15;
+                    break;
+            }
+            return discount;
+        }
+    </script>
+</body>
+</html>
